@@ -2,6 +2,7 @@ package initialize
 
 import (
 	"context"
+
 	adapter "github.com/casbin/gorm-adapter/v3"
 	"github.com/flipped-aurora/gin-vue-admin/server/model/example"
 	sysModel "github.com/flipped-aurora/gin-vue-admin/server/model/system"
@@ -35,9 +36,10 @@ func (e *ensureTables) MigrateTable(ctx context.Context) (context.Context, error
 	if !ok {
 		return ctx, system.ErrMissingDBContext
 	}
-	tables := []interface{}{
+	tables := []any{
 		sysModel.SysApi{},
 		sysModel.SysUser{},
+		sysModel.SysOrg{},
 		sysModel.SysBaseMenu{},
 		sysModel.SysAuthority{},
 		sysModel.JwtBlacklist{},
@@ -81,9 +83,10 @@ func (e *ensureTables) TableCreated(ctx context.Context) bool {
 	if !ok {
 		return false
 	}
-	tables := []interface{}{
+	tables := []any{
 		sysModel.SysApi{},
 		sysModel.SysUser{},
+		sysModel.SysOrg{},
 		sysModel.SysBaseMenu{},
 		sysModel.SysAuthority{},
 		sysModel.JwtBlacklist{},

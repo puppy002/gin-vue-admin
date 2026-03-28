@@ -34,6 +34,9 @@ server/uploads/
 *.iml
 web/.pnpm-debug.log
 web/pnpm-lock.yaml
+web/.env.local
+web/.env.production
+web/.config.js
 
 # binary files
 *.exe

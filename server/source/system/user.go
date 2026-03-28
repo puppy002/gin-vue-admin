@@ -2,6 +2,7 @@ package system
 
 import (
 	"context"
+
 	sysModel "github.com/flipped-aurora/gin-vue-admin/server/model/system"
 	"github.com/flipped-aurora/gin-vue-admin/server/service/system"
 	"github.com/flipped-aurora/gin-vue-admin/server/utils"
@@ -62,6 +63,7 @@ func (i *initUser) InitializeData(ctx context.Context) (next context.Context, er
 			NickName:    "Mr.奇淼",
 			HeaderImg:   "https://qmplusimg.henrongyi.top/gva_header.jpg",
 			AuthorityId: 888,
+			SysOrgId:    0,
 			Phone:       "17611111111",
 			Email:       "333333333@qq.com",
 		},
@@ -72,6 +74,7 @@ func (i *initUser) InitializeData(ctx context.Context) (next context.Context, er
 			NickName:    "用户1",
 			HeaderImg:   "https://qmplusimg.henrongyi.top/1572075907logo.png",
 			AuthorityId: 9528,
+			SysOrgId:    0,
 			Phone:       "17611111111",
 			Email:       "333333333@qq.com"},
 	}

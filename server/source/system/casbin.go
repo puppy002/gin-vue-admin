@@ -86,6 +86,7 @@ func (i *initCasbin) InitializeData(ctx context.Context) (context.Context, error
 		{Ptype: "p", V0: "888", V1: "/menu/deleteBaseMenu", V2: "POST"},
 		{Ptype: "p", V0: "888", V1: "/menu/updateBaseMenu", V2: "POST"},
 		{Ptype: "p", V0: "888", V1: "/menu/getBaseMenuById", V2: "POST"},
+		{Ptype: "p", V0: "888", V1: "/menu/getMenuRoles", V2: "GET"},
 
 		{Ptype: "p", V0: "888", V1: "/user/getUserInfo", V2: "GET"},
 		{Ptype: "p", V0: "888", V1: "/user/setUserInfo", V2: "PUT"},
@@ -97,6 +98,18 @@ func (i *initCasbin) InitializeData(ctx context.Context) (context.Context, error
 		{Ptype: "p", V0: "888", V1: "/user/setUserAuthorities", V2: "POST"},
 		{Ptype: "p", V0: "888", V1: "/user/resetPassword", V2: "POST"},
 		{Ptype: "p", V0: "888", V1: "/user/setSelfSetting", V2: "PUT"},
+		{Ptype: "p", V0: "888", V1: "/user/deleteUserOrgs", V2: "DELETE"},
+		{Ptype: "p", V0: "888", V1: "/user/createUserOrgs", V2: "POST"},
+
+		{Ptype: "p", V0: "888", V1: "/org/createOrganization", V2: "POST"},
+		{Ptype: "p", V0: "888", V1: "/org/deleteOrganization", V2: "DELETE"},
+		{Ptype: "p", V0: "888", V1: "/org/deleteOrganizationByIds", V2: "DELETE"},
+		{Ptype: "p", V0: "888", V1: "/org/updateOrganization", V2: "PUT"},
+		{Ptype: "p", V0: "888", V1: "/org/setDataAuthority", V2: "PUT"},
+		{Ptype: "p", V0: "888", V1: "/org/getAuthority", V2: "GET"},
+		{Ptype: "p", V0: "888", V1: "/org/findOrganization", V2: "GET"},
+		{Ptype: "p", V0: "888", V1: "/org/getOrganizationList", V2: "GET"},
+		{Ptype: "p", V0: "888", V1: "/org/getOrganizationTree", V2: "GET"},
 
 		{Ptype: "p", V0: "888", V1: "/fileUploadAndDownload/findFile", V2: "GET"},
 		{Ptype: "p", V0: "888", V1: "/fileUploadAndDownload/breakpointContinueFinish", V2: "POST"},

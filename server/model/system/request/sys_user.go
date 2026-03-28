@@ -62,6 +62,7 @@ type ChangeUserInfo struct {
 
 type GetUserList struct {
 	common.PageInfo
+	system.SysUserOrg
 	Username string `json:"username" form:"username"`
 	NickName string `json:"nickName" form:"nickName"`
 	Phone    string `json:"phone" form:"phone"`
@@ -74,4 +75,10 @@ type GetUserList struct {
 type SetRoleUsers struct {
 	AuthorityId uint   `json:"authorityId" form:"authorityId"` // 角色ID
 	UserIds     []uint `json:"userIds" form:"userIds"`         // 用户ID列表
+}
+
+// UserOrgReq 组织用户变更结构体
+type UserOrgReq struct {
+	SysUserID uint   `json:"sysUserID,omitempty"`
+	OrgIDs    []uint `json:"orgIDs,omitempty"`
 }

@@ -66,6 +66,18 @@ func (i *initApi) InitializeData(ctx context.Context) (context.Context, error) {
 		{ApiGroup: "系统用户", Method: "POST", Path: "/user/setUserAuthority", Description: "修改用户角色(必选)"},
 		{ApiGroup: "系统用户", Method: "POST", Path: "/user/resetPassword", Description: "重置用户密码"},
 		{ApiGroup: "系统用户", Method: "PUT", Path: "/user/setSelfSetting", Description: "用户界面配置"},
+		{ApiGroup: "系统用户", Method: "DELETE", Path: "/user/deleteUserOrgs", Description: "删除当前用户下的组织"},
+		{ApiGroup: "系统用户", Method: "POST", Path: "/user/createUserOrgs", Description: "创建当前用户下的组织"},
+
+		{ApiGroup: "系统用户", Method: "POST", Path: "/org/createOrganization", Description: "创建组织"},
+		{ApiGroup: "系统用户", Method: "DELETE", Path: "/org/deleteOrganization", Description: "删除组织"},
+		{ApiGroup: "系统用户", Method: "PUT", Path: "/org/updateOrganization", Description: "更新组织信息"},
+		{ApiGroup: "系统用户", Method: "PUT", Path: "/org/setDataAuthority", Description: "设置资源权限"},
+		{ApiGroup: "系统用户", Method: "POST", Path: "/org/syncAuthority", Description: "同步角色"},
+		{ApiGroup: "系统用户", Method: "GET", Path: "/org/getAuthority", Description: "获取资源权限"},
+		{ApiGroup: "系统用户", Method: "GET", Path: "/org/findOrganization", Description: "根据ID获取组织"},
+		{ApiGroup: "系统用户", Method: "GET", Path: "/org/getOrganizationList", Description: "获取组织列表"},
+		{ApiGroup: "系统用户", Method: "GET", Path: "/org/getOrganizationTree", Description: "获取组织树"},
 
 		{ApiGroup: "api", Method: "POST", Path: "/api/createApi", Description: "创建api"},
 		{ApiGroup: "api", Method: "POST", Path: "/api/deleteApi", Description: "删除Api"},

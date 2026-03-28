@@ -10,6 +10,7 @@ type RouterGroup struct {
 	InitRouter
 	MenuRouter
 	UserRouter
+	OrgRouter
 	CasbinRouter
 	AutoCodeRouter
 	AuthorityRouter

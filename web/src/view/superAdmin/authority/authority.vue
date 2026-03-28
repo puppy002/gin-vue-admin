@@ -131,9 +131,9 @@
         <el-tab-pane label="角色api">
           <Apis ref="apis" :row="activeRow" @changeRow="changeRow" />
         </el-tab-pane>
-        <el-tab-pane label="资源权限">
-          <Datas
-            ref="datas"
+        <el-tab-pane label="数据权限">
+          <OrgDatas
+            ref="orgDatas"
             :authority="tableData"
             :row="activeRow"
             @changeRow="changeRow"
@@ -217,7 +217,7 @@
 
   import Menus from '@/view/superAdmin/authority/components/menus.vue'
   import Apis from '@/view/superAdmin/authority/components/apis.vue'
-  import Datas from '@/view/superAdmin/authority/components/datas.vue'
+  import OrgDatas from '@/view/superAdmin/authority/components/orgDatas.vue'
   import WarningBar from '@/components/warningBar/warningBar.vue'
 
   import { ref, nextTick } from 'vue'
@@ -285,9 +285,9 @@
   }
   const menus = ref(null)
   const apis = ref(null)
-  const datas = ref(null)
+  const orgDatas = ref(null)
   const autoEnter = (activeName, oldActiveName) => {
-    const paneArr = [menus, apis, datas]
+    const paneArr = [menus, apis, orgDatas]
     if (oldActiveName) {
       if (paneArr[oldActiveName].value.needConfirm) {
         paneArr[oldActiveName].value.enterAndNext()

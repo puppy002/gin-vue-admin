@@ -179,3 +179,20 @@ export const resetPassword = (data) => {
     data: data
   })
 }
+
+export const deleteUserOrgs = (data) => {
+  return service({
+    url: '/user/deleteUserOrgs',
+    method: 'delete',
+    data
+  })
+}
+
+
+export const createUserOrgs = (data) => {
+  return service({
+    url: '/user/createUserOrgs',
+    method: 'post',
+    data
+  })
+}

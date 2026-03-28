@@ -92,6 +92,17 @@ func (userService *UserService) GetUserInfoList(info systemReq.GetUserList) (lis
 	db := global.GVA_DB.Model(&system.SysUser{})
 	var userList []system.SysUser
 
+	//处理组织过滤条件
+	// 如果指定了组织ID，则查询该组织及其子组织的用户
+	// 如果SysOrgId为0，则查询所有用户（不添加组织过滤条件）
+	if info.SysOrgId != 0 {
+		// 获取该组织及其所有子组织的ID
+		orgIDs := utils.GetDeepOrgByOrgID(info.SysOrgId)
+		// 通过many2many关联表查询属于这些组织的用户
+		db = db.Joins("JOIN sys_user_org ON sys_users.id = sys_user_org.sys_user_id").
+			Where("sys_user_org.sys_org_id IN (?)", orgIDs)
+	}
+
 	if info.NickName != "" {
 		db = db.Where("nick_name LIKE ?", "%"+info.NickName+"%")
 	}
@@ -127,7 +138,7 @@ func (userService *UserService) GetUserInfoList(info systemReq.GetUserList) (lis
 		}
 	}
 
-	err = db.Limit(limit).Offset(offset).Order(orderStr).Preload("Authorities").Preload("Authority").Find(&userList).Error
+	err = db.Limit(limit).Offset(offset).Order(orderStr).Preload("Authorities").Preload("Authority").Preload("SysOrgs").Find(&userList).Error
 	return userList, total, err
 }
 
@@ -290,7 +301,7 @@ func (userService *UserService) SetSelfSetting(req common.JSONMap, uid uint) err
 
 func (userService *UserService) GetUserInfo(uuid uuid.UUID) (user system.SysUser, err error) {
 	var reqUser system.SysUser
-	err = global.GVA_DB.Preload("Authorities").Preload("Authority").First(&reqUser, "uuid = ?", uuid).Error
+	err = global.GVA_DB.Preload("Authorities").Preload("Authority").Preload("SysOrgs").First(&reqUser, "uuid = ?", uuid).Error
 	if err != nil {
 		return reqUser, err
 	}
@@ -306,7 +317,7 @@ func (userService *UserService) GetUserInfo(uuid uuid.UUID) (user system.SysUser
 
 func (userService *UserService) FindUserById(id int) (user *system.SysUser, err error) {
 	var u system.SysUser
-	err = global.GVA_DB.Where("id = ?", id).First(&u).Error
+	err = global.GVA_DB.Preload("SysOrgs").Where("id = ?", id).First(&u).Error
 	return &u, err
 }
 
@@ -318,7 +329,7 @@ func (userService *UserService) FindUserById(id int) (user *system.SysUser, err 
 
 func (userService *UserService) FindUserByUuid(uuid string) (user *system.SysUser, err error) {
 	var u system.SysUser
-	if err = global.GVA_DB.Where("uuid = ?", uuid).First(&u).Error; err != nil {
+	if err = global.GVA_DB.Preload("SysOrgs").Where("uuid = ?", uuid).First(&u).Error; err != nil {
 		return &u, errors.New("用户不存在")
 	}
 	return &u, nil
@@ -333,4 +344,26 @@ func (userService *UserService) FindUserByUuid(uuid string) (user *system.SysUse
 func (userService *UserService) ResetPassword(ID uint, password string) (err error) {
 	err = global.GVA_DB.Model(&system.SysUser{}).Where("id = ?", ID).Update("password", utils.BcryptHash(password)).Error
 	return err
+}
+
+// 创建用户组织关联
+func (userService *UserService) CreateUserOrgs(o systemReq.UserOrgReq) (err error) {
+	return global.GVA_DB.Transaction(func(tx *gorm.DB) error {
+		var userOrg []system.SysUserOrg
+		for _, v := range o.OrgIDs {
+			userOrg = append(userOrg, system.SysUserOrg{
+				SysUserID: o.SysUserID,
+				SysOrgId:  v,
+			})
+		}
+		if len(userOrg) > 0 {
+			err = tx.Create(&userOrg).Error
+		}
+		return err
+	})
+}
+
+// 删除用户组织关联
+func (userService *UserService) DeleteUserOrgs(o systemReq.UserOrgReq) (err error) {
+	return global.GVA_DB.Where("sys_user_id = ? AND sys_org_id IN ?", o.SysUserID, o.OrgIDs).Delete(&system.SysUserOrg{}).Error
 }
